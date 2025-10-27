@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reDraftModify</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <link href=".../bootstrap.min.css" rel="stylesheet">
+
+  <link rel="icon" href="../css/favicon.ico"/>
+  <link rel="stylesheet" href="../css/main.css" />
+  <script src="../js/main.js"></script>
+  <link rel="stylesheet" href="../css/approval.css" />
+
+  <style>
+    .approval-tree summary {
+      cursor: pointer;
+      user-select: none;
+      padding: 2px 0;
+    }
+    .approval-tree details > summary::-webkit-details-marker { display:none; }
+    .approval-tree input.person { transform: translateY(-1px); }
+    /* 높이를 고정하고 내용이 넘칠 때 스크롤을 생성하는 클래스 */
+  .approval-scroll {
+      /* 모달 크기에 맞춰 적절한 높이를 지정합니다. */
+      height: 400px; 
+      /* 세로 스크롤만 허용 */
+      overflow-y: auto; 
+      /* 가로 스크롤은 숨김 */
+      overflow-x: hidden; 
+  }
+  </style>
+  
+</head>
+<body>
+  <table id="wrap">
+    <tr>
+    <!-- header start -->
+        <!-- 알림 -->
+        
+        <td colspan="3" id="header" class="d-flex align-items-center justify-content-between p-2">
+            
+        <a href="../home/index.html" class="m-logo"></a>
+        
+        <div id="header-list" class="d-flex align-items-center">
+            <div id="header-profile">
+                <a href="../home/login.html"><img class="profile-img-sm" src="../img/profile.png"></a>
+            </div>
+            <div id="search-container"> 
+                </div>
+
+            <div id="notification-dropdown" class="dropdown d-flex align-items-center me-3"> 
+                
+                <a href="#" class="text-decoration-none text-dark position-relative dropdown-toggle" 
+                data-bs-toggle="dropdown" 
+                aria-expanded="false"
+                data-bs-auto-close="outside"
+                role="button">  <i class="bi bi-bell-fill fs-5"></i> 
+                
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                    3
+                    <span class="visually-hidden">unread notifications</span>
+                </span>
+            </a>
+
+          <div class="dropdown-menu dropdown-menu-end p-0 shadow border" 
+              style="width: 350px; max-height: 80vh; overflow-y: auto;">
+              
+              <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                  <h6 class="mb-0 fw-bold">알림</h6>
+                  <a href="#" class="text-dark"><i class="bi bi-gear fs-5"></i></a>
+              </div>
+              
+              <div class="p-3">
+                  <h6 class="text-secondary fw-semibold mb-3">오늘 받은 알림</h6>
+                  
+                                  <div class="notification-item border-bottom mb-2 pb-2">
+              <div class="d-flex justify-content-between small">
+                  <span class="fw-bold">전자결재 </span>
+                  <div class="d-flex align-items-center">
+                      <small class="text-muted me-2">4시간 전</small>
+                      <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                          <i class="bi bi-x-lg"></i>
+                      </a>
+                  </div>
+              </div>
+              <p class="mb-1 small text-truncate">전자결재 반려 1건이 발생했습니다. 확인바랍니다.</p>
+          </div>
+
+        <div class="notification-item border-bottom mb-2 pb-2">
+            <div class="d-flex justify-content-between small">
+                <span class="fw-bold">게시판</span>
+                <div class="d-flex align-items-center">
+                    <small class="text-muted me-2">어제 오후 06:00</small>
+                    <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                        <i class="bi bi-x-lg"></i>
+                    </a>
+                </div>
+            </div>
+            <p class="mb-1 small text-truncate text-secondary">내 게시글에 댓글이 달렸습니다.</p>
+            <a 
+        href="#additionalNotifications" 
+        class="small text-decoration-none d-block mt-2" 
+        data-bs-toggle="collapse" 
+        aria-expanded="false"
+        aria-controls="additionalNotifications"
+    >
+        +20 알림 더보기
+    </a>
+    
+    <div class="collapse mt-2" id="additionalNotifications">
+        
+        <div style="max-height: 200px; overflow-y: auto; padding-right: 15px;">
+            
+            <div class="notification-item-sub border-bottom pb-1 mb-1">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-secondary">새로운 댓글 알림 (1)</span>
+                    <div class="d-flex align-items-center">
+                        <small class="text-muted me-2">05:59</small>
+                        <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="mb-0 small text-truncate">새 댓글 내용...</p>
+            </div>
+            
+            <div class="notification-item-sub border-bottom pb-1 mb-1">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-secondary">새로운 댓글 알림 (2)</span>
+                    <div class="d-flex align-items-center">
+                        <small class="text-muted me-2">05:58</small>
+                        <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="mb-0 small text-truncate">새 댓글 내용 2...</p>
+            </div>
+             <div class="notification-item-sub border-bottom pb-1 mb-1">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-secondary">새로운 댓글 알림 (2)</span>
+                    <div class="d-flex align-items-center">
+                        <small class="text-muted me-2">05:58</small>
+                        <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="mb-0 small text-truncate">새 댓글 내용 2...</p>
+            </div> <div class="notification-item-sub border-bottom pb-1 mb-1">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-secondary">새로운 댓글 알림 (2)</span>
+                    <div class="d-flex align-items-center">
+                        <small class="text-muted me-2">05:58</small>
+                        <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="mb-0 small text-truncate">새 댓글 내용 2...</p>
+            </div> <div class="notification-item-sub border-bottom pb-1 mb-1">
+                <div class="d-flex justify-content-between small">
+                    <span class="text-secondary">새로운 댓글 알림 (2)</span>
+                    <div class="d-flex align-items-center">
+                        <small class="text-muted me-2">05:58</small>
+                        <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x"></i>
+                        </a>
+                    </div>
+                </div>
+                <p class="mb-0 small text-truncate">새 댓글 내용 2...</p>
+            </div>
+            </div>
+        </div>   
+        </div>
+    </td>
+    <!-- herder end -->
+    </tr>
+    <tr>
+      <!-- nav start -->
+      <td id="nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px">
+                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/>
+              </svg>
+            </a>
+            <input type="button" id="nav-menu-btn">
+          </li>
+          <li>
+            <a href="../home/index.html" class="nav-btn">
+              <div class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M240-200h120v-240h240v240h120v-360L480-740 240-560v360Zm-80 80v-480l320-240 320 240v480H520v-240h-80v240H160Zm320-350Z"/></svg>
+              </div>
+              홈
+            </a>
+          </li>
+          <li>
+            <a href="../approval/approvalList.html" class="nav-btn">
+              <div class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M240-360h280l80-80H240v80Zm0-160h240v-80H240v80Zm-80-160v400h280l-80 80H80v-560h800v120h-80v-40H160Zm756 212q5 5 5 11t-5 11l-36 36-70-70 36-36q5-5 11-5t11 5l48 48ZM520-120v-70l266-266 70 70-266 266h-70ZM160-680v400-400Z"/></svg>
+              </div>
+              결재
+            </a>
+          </li>
+          <li>
+            <a href="../report/reportList.html" class="nav-btn">
+              <div class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="m200-120-80-480h720l-80 480H200Zm67-80h426l51-320H216l51 320Zm133-160h160q17 0 28.5-11.5T600-400q0-17-11.5-28.5T560-440H400q-17 0-28.5 11.5T360-400q0 17 11.5 28.5T400-360ZM240-640q-17 0-28.5-11.5T200-680q0-17 11.5-28.5T240-720h480q17 0 28.5 11.5T760-680q0 17-11.5 28.5T720-640H240Zm80-120q-17 0-28.5-11.5T280-800q0-17 11.5-28.5T320-840h320q17 0 28.5 11.5T680-800q0 17-11.5 28.5T640-760H320Zm-53 560h426-426Z"/></svg>
+              </div> 
+              문서
+            </a>
+          </li>
+          <li>
+            <a href="../schedule/scheduleList.html" class="nav-btn">
+              <div class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M200-80q-33 0-56.5-23.5T120-160v-560q0-33 23.5-56.5T200-800h40v-80h80v80h320v-80h80v80h40q33 0 56.5 23.5T840-720v560q0 33-23.5 56.5T760-80H200Zm0-80h560v-400H200v400Zm0-480h560v-80H200v80Zm0 0v-80 80Zm280 240q-17 0-28.5-11.5T440-440q0-17 11.5-28.5T480-480q17 0 28.5 11.5T520-440q0 17-11.5 28.5T480-400Zm-160 0q-17 0-28.5-11.5T280-440q0-17 11.5-28.5T320-480q17 0 28.5 11.5T360-440q0 17-11.5 28.5T320-400Zm320 0q-17 0-28.5-11.5T600-440q0-17 11.5-28.5T640-480q17 0 28.5 11.5T680-440q0 17-11.5 28.5T640-400ZM480-240q-17 0-28.5-11.5T440-280q0-17 11.5-28.5T480-320q17 0 28.5 11.5T520-280q0 17-11.5 28.5T480-240Zm-160 0q-17 0-28.5-11.5T280-280q0-17 11.5-28.5T320-320q17 0 28.5 11.5T360-280q0 17-11.5 28.5T320-240Zm320 0q-17 0-28.5-11.5T600-280q0-17 11.5-28.5T640-320q17 0 28.5 11.5T680-280q0 17-11.5 28.5T640-240Z"/></svg>
+              </div>
+              일정
+            </a>
+          </li>
+          <li>
+            <a href="../board/boardList.html" class="nav-btn">
+              <div class="nav-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h168q13-36 43.5-58t68.5-22q38 0 68.5 22t43.5 58h168q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm80-80h280v-80H280v80Zm0-160h400v-80H280v80Zm0-160h400v-80H280v80Zm200-190q13 0 21.5-8.5T510-820q0-13-8.5-21.5T480-850q-13 0-21.5 8.5T450-820q0 13 8.5 21.5T480-790ZM200-200v-560 560Z"/></svg>
+              </div>
+              게시판
+            </a>
+          </li>
+          <li>
+            <a href="../admin/admin.html" class="nav-btn">
+              <div class="nav-icon admin">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"><path d="M400-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM80-160v-112q0-33 17-62t47-44q51-26 115-44t141-18h14q6 0 12 2-8 18-13.5 37.5T404-360h-4q-71 0-127.5 18T180-306q-9 5-14.5 14t-5.5 20v32h252q6 21 16 41.5t22 38.5H80Zm560 40-12-60q-12-5-22.5-10.5T584-204l-58 18-40-68 46-40q-2-14-2-26t2-26l-46-40 40-68 58 18q11-8 21.5-13.5T628-460l12-60h80l12 60q12 5 22.5 11t21.5 15l58-20 40 70-46 40q2 12 2 25t-2 25l46 40-40 68-58-18q-11 8-21.5 13.5T732-180l-12 60h-80Zm40-120q33 0 56.5-23.5T760-320q0-33-23.5-56.5T680-400q-33 0-56.5 23.5T600-320q0 33 23.5 56.5T680-240ZM400-560q33 0 56.5-23.5T480-640q0-33-23.5-56.5T400-720q-33 0-56.5 23.5T320-640q0 33 23.5 56.5T400-560Zm0-80Zm12 400Z"/></svg>
+              </div>
+              관리자
+            </a>
+          </li>
+        </ul>
+      </td>
+      <!-- nav end -->
+      <!-- menu start -->
+      <td id="menu">
+        <div>
+          <span class="menu-title">전자결재</span>
+          
+          <a href="draftWrite.html" class="btn btn-outline-light">새 결재 진행</a>
+          <br/><br/>
+           <h2>내 문서함</h2>
+          <br>
+          <ul>
+            <!-- 결재문서함 -->
+            <ul>
+              <li><a href="approvalList.html"  class="d-block link-light text-decoration-none py-1">결재문서함</a></li>
+              <li><a href="draftList.html"  class="d-block link-light text-decoration-none py-1">기안문서함</a></li>
+            </ul>
+          </ul>
+          <br><br>
+          <h2>관리자 문서함</h2>
+          <br>
+          <ul>
+            <!-- 결재문서함 -->
+            <ul>
+              <li><a href="addminApprovalList.html"  class="d-block link-light text-decoration-none py-1">전체문서관리</a></li>
+            </ul>
+          </ul>
+          <br> 
+        </div>
+      </td>
+      <!-- menu end --> 
+      <!-- section start -->
+      <td id="section">
+        <table>
+          <tr>
+          <!-- contents start-->
+          <br>
+          <td>
+          <h4 class="mb-3">재상신</h4>
+        
+          <div class="card shadow-sm mb-3">
+          <div class="card-body">
+        
+         <!-- 1) 기본 정보 -->
+        <table class="table mb-4">
+          <tbody>
+            <tr><th scope="row">작성자</th><td>홍길동</td></tr>
+            <tr><th scope="row">부서</th><td>경영지원팀</td></tr>
+            <tr><th scope="row">직급</th><td>사원</td></tr>
+            <tr><th scope="row">작성일</th><td>2025-09-18</td></tr>
+          </tbody>
+        </table>
+
+        <!-- 2) 결재 입력 -->
+        <table class="table mb-4">
+          <tbody>
+            <tr>
+              <th scope="row">결재종류</th>
+              <td>
+                <select class="form-select" aria-label="Default select example">
+                  <option selected>--선택--</option>
+                  <option value="1">연차신청</option>
+                  <option value="2">업무지원요청</option>
+                  <option value="3">예산신청</option>
+                  <option value="4">출장신청</option>
+                </select>
+              </td>
+            </tr> 
+
+            <tr>
+              <th scope="row">결재명</th>
+              <td><input class="form-control" value=""></td>
+            </tr>
+
+            <tr>
+              <th scope="row">기간</th>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="input-group">
+                    <input type="date" class="form-control input-date" id="startDate" required>
+                  </div>
+                  <span>~</span>
+                  <div class="input-group">
+                    <input type="date" class="form-control input-date" id="endDate" required>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <tr>
+              <th scope="row">내용</th>
+              <td><textarea class="form-control" rows="4"></textarea></td>
+            </tr>
+
+            <tr>
+    <th scope="row">첨부파일</th>
+    <td>
+        <input type="file" id="bf-file" class="form-control" multiple>
+
+        <div id="bf-file-list" class="mt-2">
+            </div>
+
+        <div id="bf-file-hint" class="form-text mt-1">파일을 여러 개 선택할 수 있습니다.</div>
+    </td>
+    </tr>
+          </tbody>
+        </table>
+
+        <!-- 3) 결재선 -->
+         <h2 class="mb-3">결재선</h2>
+        <div class="table-responsive">
+          <table class="table table-hover table-group-divider mb-3">
+            <thead>
+              <tr>
+                <th scope="col">단계</th>
+                <th scope="col">직급</th>
+                <th scope="col">결재자</th>
+                <th scope="col">상태</th>
+                <th scope="col">일시</th>
+                <th scope="col">의견</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="mainApprovalTableBody">
+      </tbody>
+          </table>
+        </div>
+
+        <!-- 4) 액션 버튼: 테이블 제거 -->
+        <div class="board-actions mb-4 d-flex justify-content-between">
+    <div>
+        <a href="approvalLinePopup.html" class="btn btn-outline-dark" 
+           data-bs-toggle="modal" 
+           data-bs-target="#approvalLineModal">
+            결재선추가
+        </a>
+    </div>
+    
+    <div>
+        <a href="draftList.html" class="btn btn-outline-dark">목록</a>
+        <a href="draftList.html" class="btn btn-outline-dark">취소</a>
+        <a href="approvalView.html" class="btn btn-outline-dark">완료</a>
+    </div>
+</div>
+    
+    <div class="modal fade" id="approvalLineModal" tabindex="-1" aria-labelledby="approvalLineModalLabel" aria-hidden="true">
+    
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="approvalLineModalLabel">결재선 추가</h5> 
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="p-3 rounded-3" style="background:lightblue; border: 1px; ">
+                    <h6 class="fw-semibold mb-3">결재선</h6>
+                    <div class="row g-3">
+                        
+                    <div class="col-md-6">
+                    <div class="border rounded-3 p-3 bg-white h-100">
+                      <div class="d-flex align-items-center gap-2 mb-3">
+                          <span class="material-symbols-outlined">search</span>
+                          <input type="text" class="form-control form-control-sm" id="treeSearch" placeholder="검색">
+                      </div>
+                            
+                      <div class="approval-tree small approval-scroll" id="orgTreeContainer"> 
+                      <ul class="list-unstyled ms-0" id="orgTree">
+                      <li class="tree-item">
+                      <details open>
+                        <summary>
+                            <span class="me-1"></span> Mocha Company
+                        </summary>
+                        <ul class="list-unstyled ps-3">
+                        <li>
+                            <details open>
+                                <summary>부서</summary>
+                                <ul class="list-unstyled ps-3">
+                                <li>
+                                <details open>
+                                  <summary>경영지원팀</summary>
+                                  <ul class="list-unstyled ps-3">
+                                  <li class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" class="form-check-input person"
+                                    data-dept="경영지원팀" data-rank="팀장" data-name="김철수">
+                                    <span>김철수팀장</span>
+                                  </li>
+                                  <li class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" class="form-check-input person"
+                                            data-dept="경영지원팀" data-rank="부장" data-name="오지현">
+                                    <span>오지현부장</span>
+                                  </li>
+                                  <li class="d-flex align-items-center gap-2">
+                                    <input type="checkbox" class="form-check-input person"
+                                    data-dept="경영지원팀" data-rank="사원" data-name="홍길동">
+                                    <span>홍길동사원</span>
+                                  </li>         
+                                  </ul>
+                              </details>
+                          </li>
+                          <li>
+                          <details>
+                            <summary>디자인팀</summary>
+                            <ul class="list-unstyled ps-3">
+                              <li class="d-flex align-items-center gap-2">
+                              <input type="checkbox" class="form-check-input person"
+                              data-dept="디자인팀" data-rank="팀장" data-name="박다은">
+                              <span>박다은팀장</span>
+                              </li>
+                            </ul>
+                          </details>
+                          </li>
+                          <li>
+                          <details>
+                          <summary>인사지원팀</summary>
+                          <ul class="list-unstyled ps-3">
+                          <li class="d-flex align-items-center gap-2">
+                            <input type="checkbox" class="form-check-input person"
+                                    data-dept="인사지원팀" data-rank="대리" data-name="이수진">
+                            <span>이수진대리</span>
+                          </li>
+                          </ul>
+                          </details>
+                          </li>
+                          </ul>
+                          </details>
+                          </li>
+                          </ul>
+                          </details>
+                          </li>
+                          </ul>
+                        </div>
+                        </div>
+                    </div>
+
+      <div class="col-md-6">
+      <div class="border rounded-3 p-3 bg-white h-100 d-flex flex-column"> 
+        
+        <div class="approval-scroll flex-grow-1" style="height: auto; min-height: 0; overflow-y: auto;">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th style="width:35%">부서</th>
+                <th style="width:20%">직급</th>
+                <th style="width:35%">이름</th>
+                <th style="width:10%"></th> 
+              </tr>
+            </thead>
+            <tbody id="selectedTableBody">
+            </tbody>
+          </table>
+        </div>
+                            
+        </div>
+        </div>
+        </div>
+        </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCancel">취소</button>
+          <button type="button" class="btn btn-secondary" id="btnOk">확인</button>
+        </div>
+        </div>
+    </div>
+</div>
+
+            </td>
+            <!-- contents end-->
+          </tr>
+        </table>
+      </td>
+      <!-- section end -->
+    </tr>
+    <tr>
+      <td colspan="3" id="footer">
+        Copyright © Mocha company
+      </td>
+    </tr>
+  </table>
+  <script src="../js/approvalwrite.js"></script>
+</body>
+</html>

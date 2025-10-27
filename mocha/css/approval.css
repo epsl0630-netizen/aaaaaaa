@@ -1,0 +1,83 @@
+
+    h2 { font-size: clamp(14px, 2.2vw, 18px); }
+    h3 { font-size: clamp(10px, 1.9vw, 16px); }
+
+    /* 💡 레이아웃 문제 해결을 위한 기본 테이블 스타일 (main.css에 있을 수도 있지만, 테이블 레이아웃 사용 시 필요합니다.) */
+    /*
+    #wrap { 
+        width: 100%;
+        table-layout: fixed; 
+    }
+    #nav { width: 50px; }
+    #menu { 
+        width: 220px; 
+        vertical-align: top;
+        background-color: #007bff; 
+    }
+    #section { 
+        width: auto; 
+        vertical-align: top; 
+        padding: 20px;
+    }
+    */
+    
+    /* 1. 메뉴 기본 및 링크 스타일 */
+    #menu { 
+        display: flex; 
+        flex-direction: column; 
+        gap: 8px; 
+        padding: 12px 16px; 
+    }
+    #menu a:link, #menu a:visited { 
+        color: #fff; 
+        text-decoration: none; 
+    }
+    #new-approval { 
+        margin-bottom: 8px; 
+    }
+    
+    /* 2. ul / li / a 공통 스타일 */
+    ul {
+        list-style: none;
+        padding-left: 0;
+        margin: 0; /* #menu ul의 margin:0 통합 */
+    }
+    #menu li::marker, #menu li::before { 
+        content: none !important; 
+    }
+    li a {
+        text-decoration: none;
+    }
+
+    
+    /* 4. 검색창 위치, 스타일 */
+    .search-wrap {
+        display: flex;
+        align-items: center;
+        gap: .5rem;
+        justify-content: flex-end;
+    }
+    .report-controls{
+    display:flex;
+    flex-direction:column;
+    align-items:center;   /* 중앙 */
+    gap:.5rem;
+  }
+   
+
+  .approval-tree summary {
+    cursor: pointer;
+    user-select: none;
+    padding: 2px 0;
+  }
+  .approval-tree details > summary::-webkit-details-marker { display:none; }
+  .approval-tree input.person { transform: translateY(-1px); }
+  /* 높이를 고정하고 내용이 넘칠 때 스크롤을 생성하는 클래스 */
+.approval-scroll {
+    /* 모달 크기에 맞춰 적절한 높이를 지정합니다. */
+    height: 400px; 
+    /* 세로 스크롤만 허용 */
+    overflow-y: auto; 
+    /* 가로 스크롤은 숨김 */
+    overflow-x: hidden; 
+}

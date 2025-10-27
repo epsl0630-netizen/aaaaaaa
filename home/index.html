@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  
+  <link rel="icon" href="../css/favicon.ico"/>
+  <script src="../js/jquery-3.7.1.min.js"></script>
+  
+  <link rel="stylesheet" href="../css/main.css" />
+  <script src="../js/main.js"></script>
+  
+  <link rel="stylesheet" href="../css/index.css"/>
+  <script src="../js/index.js"></script>
+  <style>
+    /* 달력 */
+    /* 달력 셀 크기 & 오늘 강조 */
+        #calendar td {
+            height: 88px; /* 필요하면 조절 */
+            vertical-align: top;
+            position: relative;
+            cursor: pointer;
+            background: #fff;
+        }
+
+            #calendar td .day-num {
+                position: absolute;
+                top: 6px;
+                left: 8px;
+                font-weight: 600;
+                font-size: 0.95rem;
+            }
+
+            #calendar td .badges {
+                position: absolute;
+                bottom: 6px;
+                left: 6px;
+                right: 6px;
+                display: flex;
+                gap: 4px;
+                flex-wrap: wrap;
+                justify-content: flex-start;
+            }
+
+            #calendar td .badge {
+                max-width: 100%;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+
+            #calendar td.today {
+                outline: 2px solid var(--main-color);
+                border-radius: 4px;
+            }
+
+            #calendar td.muted {
+                background: #fafafa;
+                color: #999;
+            }
+
+            #calendar td:hover {
+                background: #f6fbff;
+            }
+
+        /* 이벤트 리스트 카드 내부 */
+        #event-list .event-item {
+            border: 1px solid var(--frame-color);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .calendar-wrapper {
+            max-width: 980px; /* 달력 넓이 제한 */
+            margin-left: 10px; /* 메뉴랑 살짝 띄우기 */
+            margin-right: auto; /* 오른쪽은 자동으로 정리 → 가운데 쪽으로 */
+            width: 100%;
+        }
+
+        .calendar-card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 20px;
+        }
+  </style>
+</head>
+<body>
+  <!-- myinfo start -->
+  <!-- Modal -->
+  <div class="modal fade" id="myinfo-modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="staticBackdropLabel">내 정보</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body user-info-container">
+            <div class="user-info">
+              <div class="profile-container">
+                <div class="profile-square">
+                <img class="profile-img">
+                </div>
+              </div>
+              <table>
+                <tr>
+                  <td>성명</td>
+                  <td>
+                    <span>홍길동</span>
+                  </td>
+                <tr>
+                  <td>부서</td>
+                  <td>
+                    <span id="user_depart" name="user_depart" class="select_user_depart">
+                      경영
+                    </span>
+                  </td>
+                </tr>
+                </tr>
+                <tr>
+                  <td>사원번호</td>
+                  <td><span>000015</span></td>
+                </tr>
+                <tr>
+                  <td>내선번호</td>
+                  <td><span>000015</span></td>
+                </tr>
+                <tr>
+                  <td>이메일</td>
+                  <td class="myinfo-change-off"><span>hong@email.com</span></td>
+                  <td class="myinfo-change-on"><input value="hong@email.com"/></td>
+                </tr>
+                <tr>
+                  <td>휴대전화</td>
+                  <td class="myinfo-change-off"><span>010-0000-0000</span></td>
+                  <td class="myinfo-change-on"><input value="010-0000-0000"/></td>
+                </tr>
+                <tr class="pw-change myinfo-change-on">
+                  <td>현재 비밀번호</td>
+                  <td><input type="password"></td>
+                </tr>
+                <tr class="pw-change myinfo-change-on">
+                  <td>새 비밀번호</td>
+                  <td><input type="password"></td>
+                </tr>
+                <tr class="pw-change myinfo-change-on">
+                  <td>새 비밀번호 확인</td>
+                  <td><input type="password"></td>
+                </tr>
+              </table>
+            </div>
+            <fieldset class="border rounded-3 p-3">
+              <legend class="float-none w-auto px-3 fs-6">인적사항</legend>
+              <span class="sub-title">개인정보</span>
+              <table class="personal-info">
+                <tr>
+                  <td>
+                    생년월일
+                  </td>
+                  <td>
+                    <span>1443-00-00</span>
+                  </td>
+                  <td>
+                    성별
+                  </td>
+                  <td>
+                    <span>남성</span>
+                  </td>
+                </tr>  
+                <tr>
+                  <td>
+                    주소
+                  </td>
+                  <td colspan="3" class="myinfo-change-off">
+                    <span>충청도</span>
+                  </td>
+                  <td colspan="3" class="myinfo-change-on">
+                    <input value="충청도" />
+                  </td>
+                </tr>
+              </table>
+              <span class="sub-title">사원정보</span>
+              <table class="employee-info">
+                <tr>
+                  <td>구분</td>
+                  <td>
+                    <span>기본</span>
+                  </td>
+                  <td>직급</td>
+                  <td>
+                    <span>부장</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>입사일자</td>
+                  <td>
+                    <span>
+                      2025-09-25
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </fieldset>
+        </div>
+        <div class="modal-footer">
+          <!-- <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">취소</button> -->
+          <button type="button" class="btn btn-main myinfo-change-off" id="myinfo-change-btn">수정</button>
+          <button type="button" class="btn btn-main myinfo-change-on" >취소</button>
+          <button type="button" class="btn btn-main myinfo-change-on" >저장</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- myinfo end -->
+  <table id="wrap">
+    <tr>
+      <!-- header -->
+      <td colspan="3" id="header">
+        <a href="../home/index.html" class="m-logo"></a>
+        <!-- headerlist start -->
+        <div id="header-list">
+          <!-- alarm start -->
+          <div id="notification-dropdown" class="dropdown me-3"> 
+            <a href="#" class="text-decoration-none text-dark position-relative dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" data-bs-auto-close="outside" role="button">
+              <i class="bi bi-bell-fill fs-5"></i> 
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                3
+              <span class="visually-hidden">unread notifications</span>
+              </span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end p-0 shadow border" 
+                style="width: 350px; max-height: 80vh; overflow-y: auto;">
+                <div class="d-flex justify-content-between align-items-center p-3 border-bottom">
+                    <h6 class="mb-0 fw-bold">알림</h6>
+                    <a href="#" class="text-dark"><i class="bi bi-gear fs-5"></i></a>
+                </div>
+                <div class="p-3">
+                  <h6 class="text-secondary fw-semibold mb-3">오늘 받은 알림</h6>
+                  <div class="notification-item border-bottom mb-2 pb-2">
+                    <div class="d-flex justify-content-between small">
+                      <span class="fw-bold">전자결재 </span>
+                      <div class="d-flex align-items-center">
+                    <small class="text-muted me-2">4시간 전</small>
+                    <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                      <i class="bi bi-x-lg"></i>
+                    </a>
+                      </div>
+                    </div> 
+                  </div>
+                  <p class="mb-1 small text-truncate">전자결재 반려 1건이 발생했습니다. 확인바랍니다.</p>
+                  <div class="notification-item border-bottom mb-2 pb-2">
+                    <div class="d-flex justify-content-between small">
+                      <span class="fw-bold">게시판</span>
+                        <div class="d-flex align-items-center">
+                          <small class="text-muted me-2">어제 오후 06:00</small>
+                          <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                            <i class="bi bi-x-lg"></i>
+                          </a>
+                        </div>
+                    </div>
+                    <p class="mb-1 small text-truncate text-secondary">내 게시글에 댓글이 달렸습니다.</p>
+                    <a 
+                      href="#additionalNotifications" 
+                      class="small text-decoration-none d-block mt-2" 
+                      data-bs-toggle="collapse" 
+                      aria-expanded="false"
+                      aria-controls="additionalNotifications"
+                    >
+                      +20 알림 더보기
+                    </a>
+                    <div class="collapse mt-2" id="additionalNotifications">
+                      <div style="max-height: 200px; overflow-y: auto; padding-right: 15px;">
+                        <!-- 추가구간 start-->
+                        <div class="notification-item-sub border-bottom pb-1 mb-1">
+                          <div class="d-flex justify-content-between small">
+                            <span class="text-secondary">새로운 댓글 알림 (1)</span>
+                            <div class="d-flex align-items-center">
+                              <small class="text-muted me-2">05:59</small>
+                              <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                                <i class="bi bi-x"></i>
+                              </a>
+                            </div>
+                          </div>
+                          <p class="mb-0 small text-truncate">새 댓글 내용...</p>
+                        </div>
+                        <!-- 추가구간 end-->
+                        <!-- 추가구간 start-->
+                        <div class="notification-item-sub border-bottom pb-1 mb-1">
+                          <div class="d-flex justify-content-between small">
+                            <span class="text-secondary">새로운 댓글 알림 (1)</span>
+                            <div class="d-flex align-items-center">
+                              <small class="text-muted me-2">05:59</small>
+                              <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                                <i class="bi bi-x"></i>
+                              </a>
+                            </div>
+                          </div>
+                          <p class="mb-0 small text-truncate">새 댓글 내용...</p>
+                        </div>
+                        <!-- 추가구간 end-->
+                        <!-- 추가구간 start-->
+                        <div class="notification-item-sub border-bottom pb-1 mb-1">
+                          <div class="d-flex justify-content-between small">
+                            <span class="text-secondary">새로운 댓글 알림 (1)</span>
+                            <div class="d-flex align-items-center">
+                              <small class="text-muted me-2">05:59</small>
+                              <a href="#" class="text-dark opacity-50" style="font-size: 0.8rem; line-height: 1;">
+                                <i class="bi bi-x"></i>
+                              </a>
+                            </div>
+                          </div>
+                          <p class="mb-0 small text-truncate">새 댓글 내용...</p>
+                        </div>
+                        <!-- 추가구간 end-->
+                      </div>
+                    </div>
+                  </div>   
+                </div>
+            </div>
+          </div>
+          <!-- alarm end-->
+          <button class="profile-nav-open-btn profile-circle">
+            <div class="profile-circle">
+              <img class="profile-img-sm">
+            </div>
+          </button>
+        </div>
+        <div class="profile-nav">
+          <button type="button" class="btn-close profile-nav-close-btn"></button>
+          <div class="profile-nav-body">
+            <div class="profile-circle">
+              <img class="profile-img-md">
+            </div>
+            <span class="p-3 fs-5">홍길동 / 부장</span>
+            <span>경영</span>
+            <span>hong@email.com</span>
+            <div class="profile-nav-btn">
+              <!-- Button trigger modal -->
+              <button type="button" class="btn btn-sub profile-info-close-btn" data-bs-toggle="modal" data-bs-target="#myinfo-modal">
+                <div class="btn-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M400-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM80-160v-112q0-33 17-62t47-44q51-26 115-44t141-18h14q6 0 12 2-8 18-13.5 37.5T404-360h-4q-71 0-127.5 18T180-306q-9 5-14.5 14t-5.5 20v32h252q6 21 16 41.5t22 38.5H80Zm560 40-12-60q-12-5-22.5-10.5T584-204l-58 18-40-68 46-40q-2-14-2-26t2-26l-46-40 40-68 58 18q11-8 21.5-13.5T628-460l12-60h80l12 60q12 5 22.5 11t21.5 15l58-20 40 70-46 40q2 12 2 25t-2 25l46 40-40 68-58-18q-11 8-21.5 13.5T732-180l-12 60h-80Zm40-120q33 0 56.5-23.5T760-320q0-33-23.5-56.5T680-400q-33 0-56.5 23.5T600-320q0 33 23.5 56.5T680-240ZM400-560q33 0 56.5-23.5T480-640q0-33-23.5-56.5T400-720q-33 0-56.5 23.5T320-640q0 33 23.5 56.5T400-560Zm0-80Zm12 400Z"/></svg>
+                </div>
+                <span>설정</span>
+              </button>
+              <button class="btn btn-sub" onclick="location.href='../home/login.html'">
+                <div class="btn-icon">
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#000000"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h280v80H200v560h280v80H200Zm440-160-55-58 102-102H360v-80h327L585-622l55-58 200 200-200 200Z"/></svg>
+                </div>
+                  로그아웃
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- headerlist end --> 
+      </td>
+      <!-- header end-->
+    </tr>
+    <tr>
+      <!-- nav start -->
+      <td id="nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-btn">
+              <i class="bi bi-list"></i>
+            </a>
+            <input type="button" id="nav-menu-btn">
+          </li>
+          <li>
+            <a href="../home/index.html" class="nav-btn icon-selected">
+              <div class="nav-icon">
+                <i class="bi bi-house-door"></i>
+              </div>
+              홈
+            </a>
+          </li>
+          <li>
+            <a href="../approval/approvalList.html" class="nav-btn">
+              <div class="nav-icon">
+                <i class="bi bi-clipboard-check"></i>
+              </div>
+              결재
+            </a>
+          </li>
+          <li>
+            <a href="../report/reportList.html" class="nav-btn">
+              <div class="nav-icon">
+                <i class="bi bi-file-earmark-text"></i>
+              </div> 
+              문서
+            </a>
+          </li>
+          <li>
+            <a href="../schedule/scheduleList.html" class="nav-btn">
+              <div class="nav-icon">
+                <i class="bi bi-calendar4-week"></i>
+              </div>
+              일정
+            </a>
+          </li>
+          <li>
+            <a href="../board/boardList.html" class="nav-btn">
+              <div class="nav-icon">
+                <i class="bi bi-file-text"></i>
+              </div>
+              게시판
+            </a>
+          </li>
+          <li>
+            <a href="../admin/admin.html" class="nav-btn">
+              <div class="nav-icon admin">
+                <i class="bi bi-person-gear"></i>
+              </div>
+              관리자
+            </a>
+          </li>
+        </ul>
+      </td>
+      <!-- nav end -->
+      <!-- section start -->
+      <td id="section">
+        <table class="gadget-container">
+          <tr>
+            <td class="gadget-td">
+              <div class="gadget">
+                <div class="gadget-profile">
+                  <div class="profile-rsquare">
+                    <img class="profile-img-md">
+                  </div>
+                  <span class="gadget-title">홍길동 / 부장</span>
+                  <span class="profile-depart">경영</span>
+                  <span class="today-plan">오늘의 일정</span>
+                  <span class="today-plan-cnt">0</span>
+                  <table class="profile-job">
+                    <tr>
+                      <td>결재할 문서</td>
+                      <td> 0 </td>
+                    </tr>
+                    <tr>
+                      <td>결재 수신 문서</td>
+                      <td> 0 </td>
+                    </tr>
+                  </table>
+                </div>
+              </div>
+            </td>
+            <td class="gadget-calendar-td">
+              <div class="gadget">
+                <span  class="gadget-title">캘린더</span>
+                <a href="../schedule/scheduleList.html" class="gadget-detail-btn  gadget--detail-btn-schedule">더 보기 
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="15px"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                  </svg>
+                </a>
+                <!-- calendar start -->
+                <div class="calendar-wrapper">
+                  <div class="calendar-card">
+                      <div class="card shadow-sm mb-4" id="calendar-card">
+                          <div class="card-header d-flex align-items-center justify-content-between">
+                              <div class="d-flex align-items-center gap-2">
+                                  <button class="btn btn-outline-secondary btn-sm" id="btn-prev">&lt;</button>
+                                  <h5 class="m-0" id="cal-title">2025. 09</h5>
+                                  <button class="btn btn-outline-secondary btn-sm" id="btn-next">&gt;</button>
+                              </div>
+                              <div class="d-flex gap-2">
+                                  <button class="btn btn-outline-primary btn-sm" id="btn-today">오늘</button>
+                                  <button class="btn btn-primary btn-sm" id="btn-new">새 일정</button>
+                              </div>
+                          </div>
+                          <div class="card-body">
+                              <div class="table-responsive">
+                                  <table class="table table-bordered align-middle text-center m-0" id="calendar">
+                                      <thead class="table-light">
+                                          <tr>
+                                              <th class="text-danger">일</th>
+                                              <th>월</th>
+                                              <th>화</th>
+                                              <th>수</th>
+                                              <th>목</th>
+                                              <th>금</th>
+                                              <th class="text-primary">토</th>
+                                          </tr>
+                                      </thead>
+                                      <tbody id="cal-body"><!-- JS로 날짜 채움 --></tbody>
+                                  </table>
+                              </div>
+                          </div>
+                      </div>
+
+                      <!-- 선택한 날짜의 일정 리스트 -->
+                      <div class="card shadow-sm">
+                          <div class="card-header">
+                              <strong id="event-list-title">선택한 날짜의 일정</strong>
+                          </div>
+                          <div class="card-body" id="event-list">
+                              <div class="text-muted small">날짜를 선택하면 일정이 표시됩니다.</div>
+                          </div>
+                      </div>
+
+                      <!-- 일정 입력 모달 -->
+                      <div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+                          <div class="modal-dialog">
+                              <form class="modal-content" id="event-form">
+                                  <div class="modal-header">
+                                      <h5 class="modal-title">일정 추가/수정</h5>
+                                      <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="닫기"></button>
+                                  </div>
+                                  <div class="modal-body">
+                                      <div class="mb-3">
+                                          <label class="form-label">날짜</label>
+                                          <input type="date" class="form-control" id="event-date" required>
+                                      </div>
+                                      <div class="mb-3">
+                                          <label class="form-label">제목</label>
+                                          <input type="text" class="form-control" id="event-title" placeholder="예) 주간회의" required>
+                                      </div>
+                                      <div class="row g-2 mb-3">
+                                          <div class="col">
+                                              <label class="form-label">시작</label>
+                                              <input type="time" class="form-control" id="event-start">
+                                          </div>
+                                          <div class="col">
+                                              <label class="form-label">종료</label>
+                                              <input type="time" class="form-control" id="event-end">
+                                          </div>
+                                      </div>
+                                      <div class="mb-1">
+                                          <label class="form-label">메모</label>
+                                          <textarea class="form-control" id="event-memo" rows="3" placeholder="메모(선택)"></textarea>
+                                        </div>
+                                        <input type="hidden" id="event-id">
+                                      </div>
+                                      <div class="modal-footer">
+                                        <button type="button" class="btn btn-outline-danger me-auto d-none" id="btn-delete">삭제</button>
+                                      <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">취소</button>
+                                      <button type="submit" class="btn btn-primary">저장</button>
+                                  </div>
+                                </form>
+                              </div>
+                              
+                            </div>
+                  </div>
+                </div>
+                <!-- calendar end -->
+              </div>
+            </td>
+            <td rowspan="2" class="gadget-td gadget-side">
+              <div class="gadget gadget-buttons">
+                <span class="gadget-title">퀵 메뉴</span>
+                <div class="quick-btn-container">
+                  <a href="../approval/approvalWrite.html" class="quick-btn">
+                    <div class="quick-icon">
+                      <i class="bi bi-clipboard-plus"></i>
+                    </div>
+                    <span>기안 작성</span>
+                  </a>
+                  <a href="../board/boardWrite.html" class="quick-btn">
+                    <div class="quick-icon">
+                      <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <span>게시글 쓰기</span>
+                  </a>
+                  <a  href="../schedule/scheduleWrite.html" class="quick-btn">
+                    <div class="quick-icon">
+                      <i class="bi bi-calendar-plus"></i>
+                    </div>
+                    <span>일정 등록</span>
+                  </a>
+                  <a href="../report/reportWrite.html" class="quick-btn">
+                    <div class="quick-icon">
+                      <i class="bi bi-file-earmark-plus"></i>
+                    </div>
+                    <span>문서 작성</span>
+                  </a>
+                </div>
+              </div>
+                <div class="gadget gadget-alarm">
+                  <span  class="gadget-title">최근 알림</span>
+                  <a href="../home/alarm.html" class="gadget-detail-btn">더 보기 
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="15px"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                    </svg>
+                  </a>
+                  <div class="alarm-container">
+                    <!-- 알림 내용 start-->
+                    <div class="alarm">
+                      <div class="alarm-icon">
+                        <i class="bi bi-file-earmark-text"></i>
+                      </div>
+                      <div class="alarm-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="alarm-note">작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.</span>
+                      </div>
+                    </div>
+                    <!-- 알림 내용 end -->
+                    <!-- 알림 내용 start-->
+                    <div class="alarm">
+                      <div class="alarm-icon">
+                        <i class="bi bi-chat-square-dots"></i></i>
+                      </div>
+                      <div class="alarm-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="alarm-note">내 게시글에 댓글이 달렸습니다.</span>
+                      </div>
+                    </div>
+                    <!-- 알림 내용 end -->
+                    <!-- 알림 내용 start-->
+                    <div class="alarm">
+                      <div class="alarm-icon">
+                        <i class="bi bi-file-earmark-text"></i>
+                      </div>
+                      <div class="alarm-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="alarm-note">작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.</span>
+                      </div>
+                    </div>
+                    <!-- 알림 내용 end -->
+                    <!-- 알림 내용 start-->
+                    <div class="alarm">
+                      <div class="alarm-icon">
+                        <i class="bi bi-file-earmark-text"></i>
+                      </div>
+                      <div class="alarm-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="alarm-note">작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.작성하신 품의서 1건이 완료되었습니다.</span>
+                      </div>
+                    </div>
+                    <!-- 알림 내용 end -->
+                  </div>
+                </div>
+              </div>
+              <div class="gadget gadget-noti">
+                <span  class="gadget-title">공지사항</span>
+                <a href="../board/boardList.html" class="gadget-detail-btn">더 보기 
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="15px"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                  </svg>
+                </a>
+                <div class="noti-container">
+                  <!-- 공지 내용 start-->
+                  <a href="../board/boardView.html">
+                    <div class="noti">
+                      <div class="noti-icon">
+                        <i class="bi bi-exclamation-diamond"></i>
+                      </div>
+                      <div class="noti-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="noti-title">공지사항 게시판 이용안내 </span>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 공지 내용 end -->
+                  <!-- 공지 내용 start-->
+                  <a href="../board/boardView.html">
+                    <div class="noti">
+                      <div class="noti-icon">
+                        <i class="bi bi-exclamation-diamond"></i>
+                      </div>
+                      <div class="noti-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="noti-title">법인 카드 사용안내 </span>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 공지 내용 end -->
+                  <!-- 공지 내용 start-->
+                  <a href="../board/boardView.html">
+                    <div class="noti">
+                      <div class="noti-icon">
+                        <i class="bi bi-exclamation-diamond"></i>
+                      </div>
+                      <div class="noti-contents">
+                        <span>2025-09-18(목)</span>
+                        <span class="noti-title">팀원 업무 배정 </span>
+                      </div>
+                    </div>
+                  </a>
+                  <!-- 공지 내용 end -->
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="2" class="gadget-td">
+              <div class="gadget g-long">
+                <span  class="gadget-title">결재 대기 문서</span>
+                <a href="../approval/approvalList.html" class="gadget-detail-btn">더 보기 
+                  <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="15px"><path d="M647-440H160v-80h487L423-744l57-56 320 320-320 320-57-56 224-224Z"/>
+                  </svg>
+                </a>
+                <div class="document-container">
+                  <div class="document">
+                    <span class="fs-5 fw-bold text-truncate document-title">문서 제목입니다.</span>
+                    <span class="document-kind">기안</span>
+                    <span class="document-note">문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                      문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                    </span>
+                  </div>
+                  <div class="document">
+                    <span class="fs-5 fw-bold text-truncate document-title">문서 제목입니다.</span>
+                    <span class="document-kind">결재</span>
+                    <span class="document-note">문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                      문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                    </span>
+                  </div>
+                  <div class="document">
+                    <span class="fs-5 fw-bold text-truncate document-title">문서 제목입니다.</span>
+                    <span class="document-kind">결재</span>
+                    <span class="document-note">문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                      문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                    </span>
+                  </div>
+                  <div class="document">
+                    <span class="fs-5 fw-bold text-truncate document-title">문서 제목입니다.</span>
+                    <span class="document-kind">결재</span>
+                    <span class="document-note">문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                      문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.문서내용입니다.
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+      <!-- section end -->
+    </tr>
+    <tr>
+      <td colspan="3" id="footer">
+        Copyright © Mocha company
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

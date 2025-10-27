@@ -1,0 +1,26 @@
+    :root {
+      --main-color: #1e90ff; /* 메인색을 변수로 정의 */
+      --sub-color-1: #0B84E1;;
+      --sub-color-2: #d8e5fd;
+
+      --footer-color: white;
+
+      --frame-color: #dadce0;
+      
+      --header-height: 100px;
+      --nav-width: 100px;
+      --menu-width: 200px;
+      --footer-height: 100px;
+
+      --gadget-basic-width: 300px;
+    }
+
+    body,html {
+      margin: 0;
+      height: 100%;
+    }
+    #wrap {
+      width: 100%;
+      height: 100%;
+      overflow: hidden
+    }

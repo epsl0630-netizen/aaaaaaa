@@ -1,0 +1,287 @@
+/* 관리자 문서 페이지 전용 */
+
+/* 헤더/푸터 총높이에 패딩 포함 */
+#header,
+#footer {
+    box-sizing: border-box;
+}
+
+
+/* 래퍼 */
+.adoc-wrap {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 18px 8px;
+}
+
+.adoc-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.adoc-header h1 {
+    margin: 0;
+    font-size: 24px;
+    letter-spacing: .02em;
+}
+
+.adoc-header .right {
+    display: flex;
+    gap: 8px;
+}
+
+/* 툴바 */
+.adoc-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid var(--frame-color);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.adoc-toolbar .spacer {
+    flex: 1;
+}
+
+.adoc-toolbar input[type="search"],
+.adoc-toolbar select {
+    height: 32px;
+    border: 1px solid var(--frame-color);
+    border-radius: 8px;
+    padding: 0 8px;
+    background: #fff;
+}
+
+.chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #333;
+}
+
+/* 표 */
+.table-responsive {
+    overflow: auto;
+    border: 1px solid var(--frame-color);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.adoc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.adoc-table thead th {
+    background: #f8f9fb;
+    color: #333;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid var(--frame-color);
+    padding: 10px 12px;
+    white-space: nowrap;
+}
+
+.adoc-table tbody td {
+    border-top: 1px solid #eee;
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.adoc-table tbody tr:hover {
+    background: #fafcff;
+}
+
+.badge {
+    display: inline-block;
+    border: 1px solid #e5e7eb;
+    border-radius: 999px;
+    padding: .15rem .5rem;
+    font-size: 12px;
+    background: #fff;
+}
+
+.badge.green {
+    border-color: #9be7a8;
+    background: #eaffef;
+}
+
+.badge.yellow {
+    border-color: #ffd88a;
+    background: #fff7e6;
+}
+
+.badge.gray {
+    border-color: #c9cdd3;
+    background: #f4f6f8;
+    color: #555;
+}
+
+/* 버튼 */
+.btn {
+    height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--frame-color);
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #f6f7f9;
+}
+
+.btn.primary {
+    border-color: #2a7be4;
+    background: #2a7be4;
+    color: #fff;
+}
+
+.btn.primary:hover {
+    filter: brightness(.96);
+}
+
+.btn.danger {
+    border-color: #e45858;
+    background: #e45858;
+    color: #fff;
+}
+
+.btn.danger:hover {
+    filter: brightness(.96);
+}
+
+.btn.link {
+    background: transparent;
+    border: 0;
+    color: #2a7be4;
+    cursor: pointer;
+    padding: 0 4px;
+    height: auto
+}
+
+/* 페이지네이션 */
+.pager {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: center;
+    margin: 12px 0;
+}
+
+#p-info {
+    min-width: 80px;
+    text-align: center;
+}
+
+/* dialog (폼/확인) */
+.adoc-dialog {
+    border: 1px solid var(--frame-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+    max-width: 720px;
+    width: calc(100% - 24px);
+}
+
+.adoc-dialog::backdrop {
+    background: rgba(0, 0, 0, .2)
+}
+
+.adoc-dialog.small {
+    max-width: 360px;
+}
+
+.adoc-dialog menu {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 12px;
+    padding: 0;
+}
+
+.adoc-dialog .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.adoc-dialog label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #333;
+    font-weight: 600;
+}
+
+.adoc-dialog input,
+.adoc-dialog textarea,
+.adoc-dialog select {
+    border: 1px solid var(--frame-color);
+    border-radius: 8px;
+    padding: 8px;
+    background: #fff;
+}
+
+.adoc-dialog textarea {
+    resize: vertical;
+    grid-column: 1 / -1;
+}
+
+.muted {
+    color: #6b7280;
+    font-size: 14px
+}
+
+/* 섹션이 고정 헤더(#header) 밑에 가도록 (헤더 높이 100px 기준) */
+#section {
+    padding-top: calc(var(--header-height, 100px) + 8px);
+    padding-bottom: 80px;
+    /* 푸터 겹침 방지 */
+}
+
+/* 액션 버튼 줄바꿈 방지 + 간격 */
+#list-table td:last-child,
+.row-actions,
+.row-actions .btn {
+    white-space: nowrap;
+}
+
+.row-actions {
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.row-actions .btn {
+    min-width: 44px;
+    padding: 0 10px;
+    line-height: 1.1;
+}
+
+/* 제목 링크(보기) 스타일 */
+.adoc-link {
+    color: #1e40af;
+    text-decoration: none;
+}
+
+.adoc-link:hover {
+    text-decoration: underline;
+}
+
+/* 반응형: 좁은 화면에서는 일부 열 숨김 */
+@media (max-width: 960px) {
+
+    #list-table th:nth-child(4),
+    /* 작성자 */
+    #list-table td:nth-child(4),
+    #list-table th:nth-child(6),
+    /* 등록일 */
+    #list-table td:nth-child(6) {
+        display: none;
+    }
+}

@@ -1,0 +1,54 @@
+/* alarm */
+.alarm-icon {
+  margin: 5px;
+  background-color: var(--sub-color-2);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  /* 아이콘 가운데 정렬 start */
+  display : flex;
+  justify-content: center;
+  align-items : center;
+  /* 아이콘 가운데 정렬 end */
+}
+.alarm-icon  {
+  font-size: 26px;
+  color: var(--main-color-darker);
+}
+.alarm-container{
+  width: 100%;
+  padding: 5px;
+  position: relative;
+}
+.alarm{
+  width: 100%;
+  margin: 7px 0px;
+  display: -webkit-box;
+  overflow: hidden;
+}
+.alarm:hover {
+  border-radius: 10px;
+  background-color: var(--sub-color-2);
+}
+.alarm:hover .alarm-icon {
+  background-color: #fff;
+}
+.alarm-contents{
+  text-align: left;
+  display: flex; /* Flexbox 레이아웃 사용 */
+  flex-direction: column; /* 자식 요소들을 세로로 배치 */
+}
+.alarm-note {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.4em;
+  height: 2.8em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.alarm-contents > span:nth-child(1) {
+  font-size: small;
+  color: grey;
+}

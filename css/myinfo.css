@@ -1,0 +1,82 @@
+.HRD-table td {
+  border: 1px solid #cecece;
+}
+.HRD-table-container, .user-info-container {
+  vertical-align: top;
+  
+}
+.HRD-container {
+  height: 560px;
+}
+.HRD-table-container {
+  overflow-y: scroll;
+  border: 1px solid #cecece;
+}
+.HRD-table {
+  width: 100%;
+  text-align: center;
+}
+.HRD-table tr:nth-child(1) > td {
+  border-width: 0px 1px;
+  background-color: #f5f5f5;
+
+}
+.HRD-table td:nth-child(1) {
+  width: 100px;
+}
+.HRD-table tr{
+  height: 30px;
+}
+.user-info {
+  display: flex;
+}
+.user-info-container td{
+  height: 40px;
+}
+.user-info-container {
+  padding: 20px;
+}
+.user-info-container td:nth-child(odd){
+  width: 155px;
+
+}
+.profile-container {
+  margin: 5px;
+}
+
+.personal-info, .employee-info {
+  width: 100%;
+}
+.personal-info td:nth-child(odd), .employee-info td:nth-child(odd) {
+  padding-left: 10px;
+}
+.personal-info td:nth-child(even), .employee-info td:nth-child(even) {
+  width: 185px;
+}
+.user-info input, .personal-info input, .employee-info input{
+  width: 90%;
+}
+.personal-info select, .employee-info select{
+  width: 80px;
+}
+.user-info-button {
+  text-align: right;
+}
+.user-info-button > button {
+  margin: 10px;
+
+  background-color: var(--sub-color-1);
+  width: 100px;
+  font-weight: bold;
+}
+.sub-title {
+  display: inline-block;
+  margin: 15px 0px;
+  background-color: var(--sub-color-2);
+  border-radius: 30px;
+}
+
+.myinfo-fix-btn {
+  background-color: var(--main-color);
+  float: right;
+}
